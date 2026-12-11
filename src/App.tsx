@@ -34,7 +34,7 @@ export const AppRoutes: React.FC = () => {
 export function App() {
   return (
     <SimulationProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AppRoutes />
       </BrowserRouter>
     </SimulationProvider>
