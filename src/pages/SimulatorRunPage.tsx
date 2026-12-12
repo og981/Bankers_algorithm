@@ -55,7 +55,6 @@ export const SimulatorRunPage: React.FC = () => {
   const deterministicResult = initialBundle?.deterministicResult ?? null;
   const recordedRunSignatureRef = useRef<string | null>(null);
 
-  // Sync session when activeConfig changes
   useEffect(() => {
     if (initialBundle) {
       setSession(initialBundle.session);
@@ -66,7 +65,6 @@ export const SimulatorRunPage: React.FC = () => {
     }
   }, [initialBundle]);
 
-  // Automatic playback timer
   useEffect(() => {
     if (!isPlaying || !session) return;
     if (session.cursor >= session.history.length - 1) {
@@ -81,7 +79,6 @@ export const SimulatorRunPage: React.FC = () => {
     return () => window.clearTimeout(timer);
   }, [isPlaying, speed, session]);
 
-  // Record simulation to LocalStorage history once when reaching completion
   useEffect(() => {
     if (!session || !deterministicResult) return;
     const snap = session.history[session.cursor];
@@ -110,17 +107,17 @@ export const SimulatorRunPage: React.FC = () => {
   if (!validation.isValid || !session || !deterministicResult) {
     return (
       <Card className="max-w-2xl mx-auto text-center py-10 space-y-4">
-        <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+        <AlertTriangle className="w-10 h-10 text-amber-600 mx-auto" />
+        <h1 className="text-xl font-bold text-neutral-950">
           Configuration Required Before Running Simulation
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-neutral-600">
           Your current system configuration has validation issues. Please review and fix your
           matrices in the configurator first.
         </p>
         <Link
           to="/simulator/configure"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-500"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
         >
           <Edit3 className="w-4 h-4" />
           Go to Configuration
@@ -176,15 +173,15 @@ export const SimulatorRunPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-neutral-200">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl font-extrabold tracking-tight text-neutral-950">
               Safety Algorithm Execution
             </h1>
             <Badge tone="blue">{activeConfig.name}</Badge>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-neutral-600 mt-1">
             Step through each process evaluation manually or run automatically with live resource
             release visualization.
           </p>
@@ -193,14 +190,14 @@ export const SimulatorRunPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/simulator/configure"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
           >
             <Edit3 className="w-3.5 h-3.5" />
             Edit Matrices
           </Link>
           <Link
             to="/request"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-neutral-950 bg-neutral-950 text-white hover:bg-[#DC2626] hover:border-[#DC2626] transition-colors"
           >
             <GitPullRequest className="w-3.5 h-3.5" />
             Simulate Resource Request
@@ -211,7 +208,7 @@ export const SimulatorRunPage: React.FC = () => {
               setIsPlaying(false);
               navigate('/simulator/configure');
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-rose-300 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-red-300 text-[#DC2626] bg-white hover:bg-red-50"
           >
             <LogOut className="w-3.5 h-3.5" />
             Exit Simulation
@@ -223,17 +220,17 @@ export const SimulatorRunPage: React.FC = () => {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-4">
           {/* Mode Tabs */}
-          <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 p-1 bg-slate-100 dark:bg-navy-950">
+          <div className="inline-flex border border-neutral-950 bg-white">
             <button
               type="button"
               onClick={() => {
                 setMode('manual');
                 setIsPlaying(false);
               }}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 mode === 'manual'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-neutral-950 text-white'
+                  : 'text-neutral-600 hover:text-neutral-950'
               }`}
             >
               Manual Step-by-Step
@@ -241,10 +238,10 @@ export const SimulatorRunPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMode('auto')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 text-xs font-semibold transition-colors border-l border-neutral-950 ${
                 mode === 'auto'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-600 dark:text-slate-400'
+                  ? 'bg-neutral-950 text-white'
+                  : 'text-neutral-600 hover:text-neutral-950'
               }`}
             >
               Automatic Mode
@@ -261,7 +258,7 @@ export const SimulatorRunPage: React.FC = () => {
                     onClick={() =>
                       setSession((prev) => (prev ? stepForward(prev) : prev))
                     }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800"
                   >
                     <Play className="w-3.5 h-3.5" />
                     Start
@@ -273,7 +270,7 @@ export const SimulatorRunPage: React.FC = () => {
                     setSession((prev) => (prev ? stepBackward(prev) : prev))
                   }
                   disabled={isAtStart}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-neutral-300 bg-white hover:border-neutral-950 disabled:opacity-40"
                 >
                   <SkipBack className="w-3.5 h-3.5" />
                   Previous Step
@@ -284,7 +281,7 @@ export const SimulatorRunPage: React.FC = () => {
                     setSession((prev) => (prev ? stepForward(prev) : prev))
                   }
                   disabled={isAtEnd}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-neutral-950 text-white hover:bg-[#DC2626] disabled:opacity-40"
                 >
                   Next Step
                   <SkipForward className="w-3.5 h-3.5" />
@@ -296,7 +293,7 @@ export const SimulatorRunPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleStartAuto}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800"
                   >
                     <Play className="w-3.5 h-3.5" />
                     {isAtStart || isAtEnd ? 'Run Automatically' : 'Resume'}
@@ -305,7 +302,7 @@ export const SimulatorRunPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsPlaying(false)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-amber-600 text-white hover:bg-amber-500"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700"
                   >
                     <Pause className="w-3.5 h-3.5" />
                     Pause
@@ -313,16 +310,16 @@ export const SimulatorRunPage: React.FC = () => {
                 )}
 
                 <div className="flex items-center gap-1.5 ml-1">
-                  <Gauge className="w-4 h-4 text-slate-400" />
+                  <Gauge className="w-4 h-4 text-neutral-500" />
                   {SPEED_OPTIONS.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => setSpeed(s)}
-                      className={`px-2 py-1 rounded text-xs font-mono font-semibold border ${
+                      className={`px-2 py-1 text-xs font-mono font-semibold border ${
                         speed === s
-                          ? 'border-blue-500 bg-blue-500/15 text-blue-600 dark:text-blue-400'
-                          : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                          ? 'border-neutral-950 bg-neutral-950 text-white'
+                          : 'border-neutral-300 text-neutral-600 hover:border-neutral-950'
                       }`}
                     >
                       {s}x
@@ -335,7 +332,7 @@ export const SimulatorRunPage: React.FC = () => {
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Restart
@@ -344,10 +341,12 @@ export const SimulatorRunPage: React.FC = () => {
         </div>
 
         {/* Visual Timeline */}
-        <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
-            <span>Execution Timeline</span>
-            <span className="font-mono">
+        <div className="mt-4 pt-4 border-t border-neutral-200">
+          <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
+            <span className="font-semibold uppercase tracking-wider text-[11px]">
+              Execution Timeline
+            </span>
+            <span className="font-mono font-semibold text-neutral-800">
               Step {session.cursor} of {session.history.length - 1}
             </span>
           </div>
@@ -375,14 +374,14 @@ export const SimulatorRunPage: React.FC = () => {
                     setIsPlaying(false);
                     setSession((prev) => (prev ? jumpToStep(prev, idx) : prev));
                   }}
-                  className={`shrink-0 px-2.5 py-1 rounded-md text-[11px] font-mono border transition-all ${
+                  className={`shrink-0 px-2.5 py-1 text-[11px] font-mono border transition-colors ${
                     isCurrent
-                      ? 'border-blue-500 bg-blue-600 text-white font-semibold'
+                      ? 'border-neutral-950 bg-neutral-950 text-white font-semibold'
                       : isPast
                         ? isExec
-                          ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                          : 'border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-slate-400'
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                          : 'border-neutral-300 bg-neutral-100 text-neutral-800'
+                        : 'border-neutral-200 text-neutral-500 hover:border-neutral-950'
                   }`}
                 >
                   {label}
@@ -403,13 +402,13 @@ export const SimulatorRunPage: React.FC = () => {
 
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-bold uppercase tracking-[0.08em] text-neutral-950">
                 Process States &amp; Vectors
               </h2>
               {mode === 'manual' &&
                 !isComplete &&
                 snapshot.eligibleProcessIndices.length > 0 && (
-                  <span className="text-xs text-cyan-600 dark:text-cyan-400 font-medium">
+                  <span className="text-xs text-[#DC2626] font-semibold">
                     Eligible now:{' '}
                     {snapshot.eligibleProcessIndices
                       .map((idx) => activeConfig.processNames[idx])
@@ -436,12 +435,12 @@ export const SimulatorRunPage: React.FC = () => {
 
         <div className="lg:col-span-5 space-y-6">
           <Card>
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center justify-between gap-2 mb-3">
               <div>
-                <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold tracking-tight text-neutral-950">
                   Resource Pools &amp; Work Vector
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-neutral-500 mt-0.5">
                   Original Allocation matrix stays intact; Work tracks temporary simulated releases.
                 </p>
               </div>
@@ -508,4 +507,3 @@ export const SimulatorRunPage: React.FC = () => {
     </div>
   );
 };
-

@@ -62,13 +62,13 @@ export const HistoryPage: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-neutral-200">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <History className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 flex items-center gap-2.5">
+            <History className="w-7 h-7 text-[#DC2626]" />
             Simulation History &amp; Saved Configurations
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+          <p className="mt-1.5 text-sm text-neutral-600 flex items-center gap-1.5">
             <HardDrive className="w-3.5 h-3.5" />
             Stored locally in this browser&apos;s LocalStorage (not synced across devices).
           </p>
@@ -78,16 +78,16 @@ export const HistoryPage: React.FC = () => {
       {/* Saved Configurations */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-            <Bookmark className="w-4 h-4 text-purple-500" />
+          <h2 className="text-sm font-bold uppercase tracking-[0.1em] text-neutral-950 flex items-center gap-2">
+            <Bookmark className="w-4 h-4 text-[#DC2626]" />
             Saved Configurations ({savedConfigs.length})
           </h2>
         </div>
 
         {savedConfigs.length === 0 ? (
-          <Card className="text-center py-8 text-sm text-slate-500 dark:text-slate-400">
+          <Card className="text-center py-8 text-sm text-neutral-500">
             No saved configurations yet. Create a custom setup and click{' '}
-            <strong>Save Configuration</strong> to store it here.
+            <strong className="text-neutral-950">Save Configuration</strong> to store it here.
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -103,7 +103,7 @@ export const HistoryPage: React.FC = () => {
                           value={renameValue}
                           onChange={(e) => setRenameValue(e.target.value)}
                           aria-label="Rename saved configuration"
-                          className="flex-1 px-2.5 py-1 text-sm rounded-lg border border-blue-500 bg-white dark:bg-navy-950 focus:outline-none"
+                          className="flex-1 px-2.5 py-1 text-sm border border-neutral-950 bg-white focus:outline-none"
                         />
                         <button
                           type="button"
@@ -112,7 +112,7 @@ export const HistoryPage: React.FC = () => {
                             setEditingId(null);
                           }}
                           aria-label="Save name"
-                          className="p-1.5 rounded-lg bg-emerald-600 text-white"
+                          className="p-1.5 bg-emerald-700 text-white"
                         >
                           <Check className="w-3.5 h-3.5" />
                         </button>
@@ -120,14 +120,14 @@ export const HistoryPage: React.FC = () => {
                           type="button"
                           onClick={() => setEditingId(null)}
                           aria-label="Cancel rename"
-                          className="p-1.5 rounded-lg border border-slate-300 dark:border-slate-700"
+                          className="p-1.5 border border-neutral-300"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     ) : (
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                        <h3 className="text-base font-bold text-neutral-950">
                           {item.name}
                         </h3>
                         <Badge tone="purple">
@@ -135,17 +135,17 @@ export const HistoryPage: React.FC = () => {
                         </Badge>
                       </div>
                     )}
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-neutral-500 mt-1">
                       Updated: {new Date(item.updatedAt).toLocaleString()}
                     </p>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleOpenConfig(item.config)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
                       >
                         <FolderOpen className="w-3.5 h-3.5" />
                         Open
@@ -153,7 +153,7 @@ export const HistoryPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleRerun(item.config)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
                       >
                         <Play className="w-3.5 h-3.5" />
                         Run
@@ -168,7 +168,7 @@ export const HistoryPage: React.FC = () => {
                           setRenameValue(item.name);
                         }}
                         aria-label={`Rename ${item.name}`}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                        className="p-1.5 text-neutral-500 hover:text-neutral-950"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -182,7 +182,7 @@ export const HistoryPage: React.FC = () => {
                           })
                         }
                         aria-label={`Delete ${item.name}`}
-                        className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10"
+                        className="p-1.5 text-[#DC2626] hover:bg-red-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -198,14 +198,14 @@ export const HistoryPage: React.FC = () => {
       {/* Simulation History */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-bold uppercase tracking-[0.1em] text-neutral-950">
             Completed Simulation History ({history.length})
           </h2>
           {history.length > 0 && (
             <button
               type="button"
               onClick={() => setConfirmAction({ type: 'clear_history' })}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-rose-300 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-red-300 text-[#DC2626] bg-white hover:bg-red-50"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Clear All History
@@ -214,7 +214,7 @@ export const HistoryPage: React.FC = () => {
         </div>
 
         {history.length === 0 ? (
-          <Card className="text-center py-8 text-sm text-slate-500 dark:text-slate-400">
+          <Card className="text-center py-8 text-sm text-neutral-500">
             No simulation runs recorded yet. Complete a Safety Simulation or Resource Request to
             see it logged here.
           </Card>
@@ -223,7 +223,7 @@ export const HistoryPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-850/70 text-xs uppercase text-slate-500 dark:text-slate-400">
+                  <tr className="border-b border-neutral-200 bg-neutral-100 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-600">
                     <th className="py-3 px-4 text-left">Date &amp; Time</th>
                     <th className="py-3 px-4 text-left">Simulation Name</th>
                     <th className="py-3 px-4 text-center">Size</th>
@@ -232,19 +232,19 @@ export const HistoryPage: React.FC = () => {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+                <tbody className="divide-y divide-neutral-200">
                   {history.map((rec) => (
                     <tr
                       key={rec.id}
-                      className="hover:bg-slate-50 dark:hover:bg-navy-850/40"
+                      className="hover:bg-[#FAFAF8]"
                     >
-                      <td className="py-3 px-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      <td className="py-3 px-4 text-xs text-neutral-500 whitespace-nowrap">
                         {new Date(rec.timestamp).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                      <td className="py-3 px-4 font-semibold text-neutral-950">
                         {rec.name}
                       </td>
-                      <td className="py-3 px-4 text-center font-mono text-xs">
+                      <td className="py-3 px-4 text-center font-mono text-xs text-neutral-700">
                         {rec.processCount}P × {rec.resourceCount}R
                       </td>
                       <td className="py-3 px-4 text-center">
@@ -252,7 +252,7 @@ export const HistoryPage: React.FC = () => {
                           {rec.isSafe ? 'SAFE' : 'UNSAFE'}
                         </Badge>
                       </td>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">
+                      <td className="py-3 px-4 font-mono text-xs text-neutral-700">
                         {rec.requestSummary
                           ? rec.requestSummary
                           : rec.safeSequenceNames.length > 0
@@ -264,14 +264,14 @@ export const HistoryPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenConfig(rec.config)}
-                            className="px-2.5 py-1 rounded text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+                            className="px-2.5 py-1 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
                           >
                             Open
                           </button>
                           <button
                             type="button"
                             onClick={() => handleRerun(rec.config)}
-                            className="px-2.5 py-1 rounded text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500"
+                            className="px-2.5 py-1 text-xs font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
                           >
                             Re-run
                           </button>
@@ -285,7 +285,7 @@ export const HistoryPage: React.FC = () => {
                               })
                             }
                             aria-label={`Delete history record ${rec.name}`}
-                            className="p-1.5 rounded text-rose-500 hover:bg-rose-500/10"
+                            className="p-1.5 text-[#DC2626] hover:bg-red-50"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -321,4 +321,3 @@ export const HistoryPage: React.FC = () => {
     </div>
   );
 };
-

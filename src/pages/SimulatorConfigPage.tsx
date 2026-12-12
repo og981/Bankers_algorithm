@@ -250,20 +250,20 @@ export const SimulatorConfigPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-neutral-200">
         <div>
           <button
             type="button"
             onClick={() => navigate('/simulator')}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white mb-2"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-neutral-500 hover:text-neutral-950 mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Simulator Entry
           </button>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950">
             Custom Simulation Configuration
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-neutral-600">
             Define processes, resource types, Allocation, Maximum Demand, and Available/Total
             resources.
           </p>
@@ -281,16 +281,16 @@ export const SimulatorConfigPage: React.FC = () => {
       {statusMessage && (
         <div
           role="status"
-          className={`rounded-xl border px-4 py-3 text-sm flex items-center gap-2.5 ${
+          className={`border border-l-4 px-4 py-3 text-sm flex items-center gap-2.5 ${
             statusMessage.tone === 'emerald'
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+              ? 'border-emerald-300 border-l-emerald-600 bg-emerald-50 text-emerald-900'
               : statusMessage.tone === 'rose'
-                ? 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-                : 'border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300'
+                ? 'border-red-300 border-l-[#DC2626] bg-red-50 text-red-900'
+                : 'border-neutral-300 border-l-neutral-950 bg-white text-neutral-900'
           }`}
         >
           {statusMessage.tone === 'rose' ? (
-            <AlertCircle className="w-4 h-4 shrink-0" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[#DC2626]" />
           ) : (
             <CheckCircle2 className="w-4 h-4 shrink-0" />
           )}
@@ -300,17 +300,17 @@ export const SimulatorConfigPage: React.FC = () => {
 
       {/* Step 1: System Dimensions & Naming */}
       <Card>
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold tracking-tight text-neutral-950">
               Step 1: Define System Configuration
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-neutral-500 mt-0.5">
               Configure between 1–20 processes and 1–10 resource types, and customize labels.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
               Simulation Name:
             </label>
             <input
@@ -320,30 +320,30 @@ export const SimulatorConfigPage: React.FC = () => {
                 setDraftConfig((prev) => ({ ...prev, name: e.target.value }))
               }
               aria-label="Simulation Name"
-              className="px-3 py-1.5 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+              className="px-3 py-1.5 text-sm border border-neutral-300 bg-white focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950 w-56"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Processes control */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-navy-950/60">
+          <div className="border border-neutral-200 p-4 bg-[#FAFAF8]">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold text-neutral-950">
                   Number of Processes
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-neutral-500">
                   Min {MIN_PROCESSES} • Max {MAX_PROCESSES}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => applyResize(pCount - 1, rCount)}
                   disabled={pCount <= MIN_PROCESSES}
                   aria-label="Remove process"
-                  className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40"
+                  className="p-2 border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -357,42 +357,42 @@ export const SimulatorConfigPage: React.FC = () => {
                     const val = Number.parseInt(e.target.value, 10);
                     if (!Number.isNaN(val)) applyResize(val, rCount);
                   }}
-                  className="w-16 px-2 py-1.5 text-center font-mono text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900"
+                  className="w-16 px-2 py-1.5 text-center font-mono text-sm font-bold border border-neutral-300 bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => applyResize(pCount + 1, rCount)}
                   disabled={pCount >= MAX_PROCESSES}
                   aria-label="Add process"
-                  className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40"
+                  className="p-2 border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
             </div>
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-2.5 text-xs text-neutral-500">
               You can rename any process directly in the left column of the matrices below.
             </p>
           </div>
 
           {/* Resources control */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-navy-950/60">
+          <div className="border border-neutral-200 p-4 bg-[#FAFAF8]">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold text-neutral-950">
                   Number of Resource Types
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-neutral-500">
                   Min {MIN_RESOURCES} • Max {MAX_RESOURCES}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => applyResize(pCount, rCount - 1)}
                   disabled={rCount <= MIN_RESOURCES}
                   aria-label="Remove resource type"
-                  className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40"
+                  className="p-2 border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -406,14 +406,14 @@ export const SimulatorConfigPage: React.FC = () => {
                     const val = Number.parseInt(e.target.value, 10);
                     if (!Number.isNaN(val)) applyResize(pCount, val);
                   }}
-                  className="w-16 px-2 py-1.5 text-center font-mono text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900"
+                  className="w-16 px-2 py-1.5 text-center font-mono text-sm font-bold border border-neutral-300 bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => applyResize(pCount, rCount + 1)}
                   disabled={rCount >= MAX_RESOURCES}
                   aria-label="Add resource type"
-                  className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 hover:bg-slate-100 dark:hover:bg-navy-800 disabled:opacity-40"
+                  className="p-2 border border-neutral-300 bg-white hover:bg-neutral-100 disabled:opacity-40"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -430,10 +430,10 @@ export const SimulatorConfigPage: React.FC = () => {
                       value={rName}
                       aria-label={`Resource ${j + 1} name`}
                       onChange={(e) => handleResourceRename(j, e.target.value)}
-                      className={`w-16 px-2 py-1 text-center text-xs font-mono rounded-md border bg-white dark:bg-navy-900 focus:outline-none focus:ring-2 ${
+                      className={`w-16 px-2 py-1 text-center text-xs font-mono border bg-white focus:outline-none focus:ring-1 ${
                         err
-                          ? 'border-rose-500 focus:ring-rose-500'
-                          : 'border-slate-300 dark:border-slate-700 focus:ring-blue-500'
+                          ? 'border-[#DC2626] focus:ring-[#DC2626]'
+                          : 'border-neutral-300 focus:border-neutral-950 focus:ring-neutral-950'
                       }`}
                     />
                   </div>
@@ -446,13 +446,13 @@ export const SimulatorConfigPage: React.FC = () => {
 
       {/* Step 2: Resource Configuration (Available vs Total Mode) */}
       <Card>
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base font-bold tracking-tight text-neutral-950 flex items-center gap-2">
               Step 2: Resource Vector Configuration
               <InfoTooltip text="Choose whether to specify currently Available instances directly or Total system instances (Available = Total - Allocated)." />
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-neutral-500 mt-0.5">
               Switch seamlessly between entering Available directly or entering Total resource
               capacities.
             </p>
@@ -461,15 +461,15 @@ export const SimulatorConfigPage: React.FC = () => {
           <div
             role="group"
             aria-label="Resource input mode"
-            className="inline-flex rounded-lg border border-slate-300 dark:border-slate-700 p-1 bg-slate-100 dark:bg-navy-950"
+            className="inline-flex border border-neutral-950 bg-white"
           >
             <button
               type="button"
               onClick={() => handleModeSwitch('available')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 draftConfig.inputMode === 'available'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-neutral-950 text-white'
+                  : 'text-neutral-600 hover:text-neutral-950'
               }`}
             >
               Option A: Enter Available
@@ -477,10 +477,10 @@ export const SimulatorConfigPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleModeSwitch('total')}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+              className={`px-3.5 py-1.5 text-xs font-semibold transition-colors border-l border-neutral-950 ${
                 draftConfig.inputMode === 'total'
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-neutral-950 text-white'
+                  : 'text-neutral-600 hover:text-neutral-950'
               }`}
             >
               Option B: Enter Total Resources
@@ -488,22 +488,22 @@ export const SimulatorConfigPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border border-neutral-200">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
-                <th className="py-2 px-3 text-left">Vector</th>
+              <tr className="border-b border-neutral-200 bg-neutral-100 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-600">
+                <th className="py-2.5 px-3 text-left">Vector</th>
                 {draftConfig.resourceNames.map((rName, j) => (
-                  <th key={`vec-hdr-${j}`} className="py-2 px-3 text-center">
+                  <th key={`vec-hdr-${j}`} className="py-2.5 px-3 text-center">
                     {rName}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-neutral-200">
               {draftConfig.inputMode === 'total' && (
                 <tr>
-                  <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-200">
+                  <td className="py-2.5 px-3 font-medium text-neutral-800">
                     Total Resources (Editable)
                   </td>
                   {draftConfig.resourceNames.map((rName, j) => {
@@ -524,14 +524,14 @@ export const SimulatorConfigPage: React.FC = () => {
                           onChange={(e) =>
                             handleVectorCellChange('total', j, e.target.value)
                           }
-                          className={`w-16 px-2 py-1.5 text-center font-mono text-sm rounded-lg border bg-white dark:bg-navy-950 focus:outline-none focus:ring-2 ${
+                          className={`w-16 px-2 py-1.5 text-center font-mono text-sm border bg-white focus:outline-none focus:ring-1 ${
                             err
-                              ? 'border-rose-500 focus:ring-rose-500'
-                              : 'border-slate-300 dark:border-slate-700 focus:ring-blue-500'
+                              ? 'border-[#DC2626] focus:ring-[#DC2626]'
+                              : 'border-neutral-300 focus:border-neutral-950 focus:ring-neutral-950'
                           }`}
                         />
                         {err && (
-                          <p className="text-[10px] text-rose-500 mt-1 max-w-[110px] mx-auto">
+                          <p className="text-[10px] text-[#DC2626] mt-1 max-w-[110px] mx-auto">
                             {err}
                           </p>
                         )}
@@ -542,13 +542,13 @@ export const SimulatorConfigPage: React.FC = () => {
               )}
 
               <tr>
-                <td className="py-2.5 px-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <td className="py-2.5 px-3 text-xs font-medium text-neutral-500">
                   Total Allocated (Sum of Allocation)
                 </td>
                 {validation.totalAllocated.map((tot, j) => (
                   <td
                     key={`alloc-sum-${j}`}
-                    className="py-2 px-3 text-center font-mono text-sm text-slate-600 dark:text-slate-300"
+                    className="py-2 px-3 text-center font-mono text-sm text-neutral-700 tabular-nums"
                   >
                     {tot}
                   </td>
@@ -556,7 +556,7 @@ export const SimulatorConfigPage: React.FC = () => {
               </tr>
 
               <tr>
-                <td className="py-2.5 px-3 font-medium text-slate-700 dark:text-slate-200">
+                <td className="py-2.5 px-3 font-medium text-neutral-800">
                   {draftConfig.inputMode === 'available'
                     ? 'Available Resources (Editable)'
                     : 'Available = Total - Total Allocated'}
@@ -583,24 +583,24 @@ export const SimulatorConfigPage: React.FC = () => {
                             onChange={(e) =>
                               handleVectorCellChange('available', j, e.target.value)
                             }
-                            className={`w-16 px-2 py-1.5 text-center font-mono text-sm rounded-lg border bg-white dark:bg-navy-950 focus:outline-none focus:ring-2 ${
+                            className={`w-16 px-2 py-1.5 text-center font-mono text-sm border bg-white focus:outline-none focus:ring-1 ${
                               err
-                                ? 'border-rose-500 focus:ring-rose-500'
-                                : 'border-slate-300 dark:border-slate-700 focus:ring-blue-500'
+                                ? 'border-[#DC2626] focus:ring-[#DC2626]'
+                                : 'border-neutral-300 focus:border-neutral-950 focus:ring-neutral-950'
                             }`}
                           />
                           {err && (
-                            <p className="text-[10px] text-rose-500 mt-1 max-w-[110px] mx-auto">
+                            <p className="text-[10px] text-[#DC2626] mt-1 max-w-[110px] mx-auto">
                               {err}
                             </p>
                           )}
                         </div>
                       ) : (
                         <span
-                          className={`inline-flex px-2.5 py-1 rounded-md font-mono text-sm font-semibold ${
+                          className={`inline-flex px-2.5 py-1 font-mono text-sm font-semibold border ${
                             computed < 0
-                              ? 'bg-rose-500/15 text-rose-500'
-                              : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                              ? 'bg-red-50 border-red-300 text-[#DC2626]'
+                              : 'bg-emerald-50 border-emerald-300 text-emerald-800'
                           }`}
                         >
                           {computed}
@@ -613,13 +613,13 @@ export const SimulatorConfigPage: React.FC = () => {
 
               {draftConfig.inputMode === 'available' && (
                 <tr>
-                  <td className="py-2.5 px-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <td className="py-2.5 px-3 text-xs font-medium text-neutral-500">
                     Implied Total Resources (Allocated + Available)
                   </td>
                   {validation.impliedTotal.map((tot, j) => (
                     <td
                       key={`imp-tot-${j}`}
-                      className="py-2 px-3 text-center font-mono text-xs text-slate-500 dark:text-slate-400"
+                      className="py-2 px-3 text-center font-mono text-xs text-neutral-500 tabular-nums"
                     >
                       {tot}
                     </td>
@@ -663,8 +663,8 @@ export const SimulatorConfigPage: React.FC = () => {
         />
 
         <div
-          className={`transition-all rounded-xl ${
-            needPulse ? 'ring-2 ring-emerald-500 shadow-glow-emerald' : ''
+          className={`transition-all ${
+            needPulse ? 'ring-2 ring-emerald-600' : ''
           }`}
         >
           <MatrixTable
@@ -676,10 +676,10 @@ export const SimulatorConfigPage: React.FC = () => {
             matrix={validation.need}
             editable={false}
           />
-          <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900/70 px-3 py-2 text-xs text-slate-600 dark:text-slate-400 flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+          <div className="mt-2 border border-neutral-200 bg-white px-3 py-2 text-xs text-neutral-600 flex items-center gap-2">
+            <Sparkles className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
             <span>
-              Formula: <code className="font-mono font-semibold">Need[i][j] = Max[i][j] - Allocation[i][j]</code>
+              Formula: <code className="font-mono font-semibold text-neutral-950">Need[i][j] = Max[i][j] - Allocation[i][j]</code>
             </span>
           </div>
         </div>
@@ -687,12 +687,12 @@ export const SimulatorConfigPage: React.FC = () => {
 
       {/* Validation summary if invalid */}
       {!validation.isValid && (
-        <Card className="border-rose-500/40 bg-rose-50/40 dark:bg-rose-950/20">
-          <h3 className="text-sm font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-2 mb-2">
+        <Card className="border-red-300 border-l-4 border-l-[#DC2626] bg-red-50/40">
+          <h3 className="text-sm font-bold text-[#DC2626] flex items-center gap-2 mb-2">
             <AlertCircle className="w-4 h-4" />
             Validation Errors (Must Resolve Before Running Simulation)
           </h3>
-          <ul className="list-disc pl-5 space-y-1 text-xs text-rose-700 dark:text-rose-300">
+          <ul className="list-disc pl-5 space-y-1 text-xs text-red-800">
             {validation.issues.slice(0, 8).map((issue, idx) => (
               <li key={`${issue.field}-${idx}`}>{issue.message}</li>
             ))}
@@ -706,22 +706,22 @@ export const SimulatorConfigPage: React.FC = () => {
       {/* Step 7: Configuration Actions */}
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleCalculateNeed}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 bg-white hover:border-neutral-950 transition-colors"
             >
-              <Calculator className="w-4 h-4 text-emerald-500" />
+              <Calculator className="w-4 h-4 text-emerald-700" />
               Calculate Need
             </button>
 
             <button
               type="button"
               onClick={handleValidateClick}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 bg-white hover:border-neutral-950 transition-colors"
             >
-              <CheckCircle2 className="w-4 h-4 text-blue-500" />
+              <CheckCircle2 className="w-4 h-4 text-neutral-950" />
               Validate Configuration
             </button>
 
@@ -731,25 +731,25 @@ export const SimulatorConfigPage: React.FC = () => {
                 setSaveNameInput(draftConfig.name);
                 setSaveModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 bg-white hover:border-neutral-950 transition-colors"
             >
-              <Save className="w-4 h-4 text-purple-500" />
+              <Save className="w-4 h-4 text-neutral-950" />
               Save Configuration
             </button>
 
             <button
               type="button"
               onClick={() => setLoadModalOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium border border-neutral-300 bg-white hover:border-neutral-950 transition-colors"
             >
-              <FolderOpen className="w-4 h-4 text-amber-500" />
+              <FolderOpen className="w-4 h-4 text-amber-700" />
               Load Saved ({savedConfigs.length})
             </button>
 
             <button
               type="button"
               onClick={() => setConfirmResetOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-rose-300 dark:border-rose-800/70 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium border border-red-300 text-[#DC2626] hover:bg-red-50 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               Reset
@@ -760,7 +760,7 @@ export const SimulatorConfigPage: React.FC = () => {
             type="button"
             onClick={handleRunSimulation}
             disabled={!validation.isValid}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-45 disabled:cursor-not-allowed shadow-glow-blue transition-all focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-neutral-950 hover:bg-[#DC2626] disabled:opacity-40 disabled:cursor-not-allowed transition-colors focus:outline-none focus:ring-2 focus:ring-neutral-950"
           >
             <Play className="w-4 h-4" />
             Run Simulation
@@ -791,19 +791,19 @@ export const SimulatorConfigPage: React.FC = () => {
       {/* Save Configuration Modal */}
       {saveModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/45"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleSaveConfig}
-            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md border border-neutral-950 bg-white p-6 space-y-4"
           >
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h3 className="text-base font-bold text-neutral-950">
               Save Configuration to LocalStorage
             </h3>
             <div>
-              <label className="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1.5">
                 Configuration Name
               </label>
               <input
@@ -811,20 +811,20 @@ export const SimulatorConfigPage: React.FC = () => {
                 required
                 value={saveNameInput}
                 onChange={(e) => setSaveNameInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-neutral-300 bg-white text-sm focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setSaveModalOpen(false)}
-                className="px-4 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700"
+                className="px-4 py-2 text-sm border border-neutral-300 hover:bg-neutral-100"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 text-sm font-semibold rounded-lg bg-blue-600 text-white hover:bg-blue-500"
+                className="px-4 py-2 text-sm font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
               >
                 Save
               </button>
@@ -836,25 +836,25 @@ export const SimulatorConfigPage: React.FC = () => {
       {/* Load Saved Configuration Modal */}
       {loadModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/45"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+          <div className="w-full max-w-lg border border-neutral-950 bg-white p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <h3 className="text-base font-bold text-neutral-950">
                 Load Saved Configuration
               </h3>
               <button
                 type="button"
                 onClick={() => setLoadModalOpen(false)}
-                className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                className="text-xs font-semibold uppercase tracking-wider text-neutral-500 hover:text-neutral-950"
               >
                 Close
               </button>
             </div>
             {savedConfigs.length === 0 ? (
-              <p className="text-sm text-slate-500 dark:text-slate-400 py-6 text-center">
+              <p className="text-sm text-neutral-500 py-6 text-center">
                 No saved configurations yet. Save your current setup first!
               </p>
             ) : (
@@ -862,13 +862,13 @@ export const SimulatorConfigPage: React.FC = () => {
                 {savedConfigs.map((item) => (
                   <div
                     key={item.id}
-                    className="flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950/60"
+                    className="flex items-center justify-between p-3 border border-neutral-200 bg-[#FAFAF8]"
                   >
                     <div>
-                      <p className="text-sm font-medium text-slate-900 dark:text-white">
+                      <p className="text-sm font-semibold text-neutral-950">
                         {item.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-neutral-500">
                         {item.config.processNames.length} Processes ×{' '}
                         {item.config.resourceNames.length} Resources
                       </p>
@@ -876,7 +876,7 @@ export const SimulatorConfigPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleLoadSaved(item.config)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500"
+                      className="px-3 py-1.5 text-xs font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
                     >
                       Load
                     </button>
@@ -890,4 +890,3 @@ export const SimulatorConfigPage: React.FC = () => {
     </div>
   );
 };
-

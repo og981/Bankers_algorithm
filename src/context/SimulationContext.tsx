@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useState } from 'react';
 import { cloneSystemConfig } from '../algorithms/matrixValidation';
 import {
   SavedConfigurationRecord,
@@ -10,12 +10,9 @@ import {
   loadActiveConfig,
   loadSavedConfigs,
   loadSimulationHistory,
-  loadTheme,
   saveActiveConfig,
   saveSavedConfigs,
   saveSimulationHistory,
-  saveTheme,
-  ThemeMode,
 } from '../utils/storage';
 
 export interface PendingRequestPreset {
@@ -24,8 +21,6 @@ export interface PendingRequestPreset {
 }
 
 interface SimulationContextValue {
-  theme: ThemeMode;
-  toggleTheme: () => void;
   activeConfig: SystemConfig;
   setActiveConfig: (config: SystemConfig) => void;
   isConfiguredByUser: boolean;
@@ -49,7 +44,6 @@ function generateId(prefix: string): string {
 }
 
 export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [activeConfig, setActiveConfigState] = useState<SystemConfig>(() => {
     const stored = loadActiveConfig();
     return stored ?? createBlankConfig(3, 3);
@@ -65,20 +59,6 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   );
   const [pendingRequestPreset, setPendingRequestPreset] =
     useState<PendingRequestPreset | null>(null);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    saveTheme(theme);
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
 
   const setActiveConfig = useCallback((config: SystemConfig) => {
     const cloned = cloneSystemConfig(config);
@@ -169,8 +149,6 @@ export const SimulationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   return (
     <SimulationContext.Provider
       value={{
-        theme,
-        toggleTheme,
         activeConfig,
         setActiveConfig,
         isConfiguredByUser,

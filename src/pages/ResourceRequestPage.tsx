@@ -53,7 +53,6 @@ export const ResourceRequestPage: React.FC = () => {
   const [requestLog, setRequestLog] = useState<RequestLogEntry[]>([]);
   const [inputError, setInputError] = useState<string | null>(null);
 
-  // Sync request input length when resource count changes
   useEffect(() => {
     setRequestDrafts((prev) => {
       if (prev.length === activeConfig.resourceNames.length) return prev;
@@ -64,7 +63,6 @@ export const ResourceRequestPage: React.FC = () => {
     }
   }, [activeConfig.resourceNames, activeConfig.processNames.length, selectedProcess]);
 
-  // Consume pending preset request if navigated from Preset Examples
   useEffect(() => {
     if (!pendingRequestPreset) return;
     const pIdx = Math.min(
@@ -171,24 +169,24 @@ export const ResourceRequestPage: React.FC = () => {
   const outcomeBannerStyle = (outcome: ResourceRequestResult['outcome']) => {
     switch (outcome) {
       case 'GRANTED':
-        return 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200';
+        return 'border-emerald-300 border-l-4 border-l-emerald-600 bg-emerald-50 text-emerald-950';
       case 'WAITING':
-        return 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200';
+        return 'border-amber-300 border-l-4 border-l-amber-500 bg-amber-50 text-amber-950';
       case 'INVALID':
       case 'UNSAFE':
-        return 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200';
+        return 'border-red-300 border-l-4 border-l-[#DC2626] bg-red-50 text-red-950';
     }
   };
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-neutral-200">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <GitPullRequest className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 flex items-center gap-2.5">
+            <GitPullRequest className="w-7 h-7 text-[#DC2626]" />
             Resource Request Simulator
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-neutral-600">
             Test whether a process&apos;s new resource request can be safely granted or must be
             delayed / rolled back.
           </p>
@@ -198,14 +196,14 @@ export const ResourceRequestPage: React.FC = () => {
           <button
             type="button"
             onClick={handleLoadClassicExample}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+            <Sparkles className="w-3.5 h-3.5 text-[#DC2626]" />
             Load Classic Example
           </button>
           <Link
             to="/simulator/configure"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-neutral-300 bg-white hover:border-neutral-950"
           >
             <Edit3 className="w-3.5 h-3.5" />
             Edit Base Matrices
@@ -214,8 +212,8 @@ export const ResourceRequestPage: React.FC = () => {
       </div>
 
       {!isConfiguredByUser && (
-        <Card className="border-blue-500/30 bg-blue-500/5 flex flex-wrap items-center justify-between gap-4">
-          <div className="text-sm text-slate-700 dark:text-slate-300">
+        <Card className="border-l-4 border-l-neutral-950 bg-white flex flex-wrap items-center justify-between gap-4">
+          <div className="text-sm text-neutral-700">
             Currently using a blank 3×3 matrix (all zeros). Configure custom matrices or load the
             classic example to test non-trivial requests.
           </div>
@@ -223,13 +221,13 @@ export const ResourceRequestPage: React.FC = () => {
             <button
               type="button"
               onClick={handleLoadClassicExample}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500"
+              className="px-3.5 py-1.5 text-xs font-semibold bg-neutral-950 text-white hover:bg-[#DC2626]"
             >
               Load Classic Safe Example
             </button>
             <Link
               to="/simulator/configure"
-              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700"
+              className="px-3.5 py-1.5 text-xs font-semibold border border-neutral-300 hover:border-neutral-950"
             >
               Custom Setup
             </Link>
@@ -240,7 +238,7 @@ export const ResourceRequestPage: React.FC = () => {
       {/* Request Form + Live State Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <Card className="lg:col-span-5">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white mb-4">
+          <h2 className="text-base font-bold tracking-tight text-neutral-950 mb-4">
             Submit Resource Request
           </h2>
 
@@ -248,7 +246,7 @@ export const ResourceRequestPage: React.FC = () => {
             <div>
               <label
                 htmlFor="request-process-select"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5"
+                className="block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 mb-1.5"
               >
                 Requesting Process
               </label>
@@ -256,7 +254,7 @@ export const ResourceRequestPage: React.FC = () => {
                 id="request-process-select"
                 value={selectedProcess}
                 onChange={(e) => setSelectedProcess(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full px-3 py-2 border border-neutral-300 bg-white text-sm font-mono focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
               >
                 {activeConfig.processNames.map((pName, idx) => (
                   <option key={pName} value={idx}>
@@ -267,13 +265,13 @@ export const ResourceRequestPage: React.FC = () => {
             </div>
 
             <div>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              <span className="block text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 mb-1.5">
                 Request Vector
               </span>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {activeConfig.resourceNames.map((rName, j) => (
                   <label key={rName} className="block">
-                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-mono text-neutral-500">
                       {rName}
                     </span>
                     <input
@@ -283,7 +281,7 @@ export const ResourceRequestPage: React.FC = () => {
                       aria-label={`Request amount for Resource ${rName}`}
                       value={requestDrafts[j] ?? '0'}
                       onChange={(e) => handleRequestInput(j, e.target.value)}
-                      className="mt-1 w-full px-2 py-1.5 text-center font-mono text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-950 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="mt-1 w-full px-2 py-1.5 text-center font-mono text-sm border border-neutral-300 bg-white focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
                     />
                   </label>
                 ))}
@@ -291,27 +289,27 @@ export const ResourceRequestPage: React.FC = () => {
             </div>
 
             {inputError && (
-              <p role="alert" className="text-xs text-rose-500 font-medium">
+              <p role="alert" className="text-xs text-[#DC2626] font-semibold">
                 {inputError}
               </p>
             )}
 
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950/70 p-3 text-xs font-mono space-y-1">
+            <div className="border border-neutral-200 bg-[#FAFAF8] p-3 text-xs font-mono space-y-1">
               <p>
                 Current Available:{' '}
-                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="font-semibold text-emerald-700">
                   [{computedAvailable.join(', ')}]
                 </span>
               </p>
               <p>
                 {activeConfig.processNames[selectedProcess]} Remaining Need:{' '}
-                <span className="font-semibold text-purple-600 dark:text-purple-400">
+                <span className="font-semibold text-[#DC2626]">
                   [{currentNeed[selectedProcess]?.join(', ')}]
                 </span>
               </p>
               <p>
                 {activeConfig.processNames[selectedProcess]} Current Allocation:{' '}
-                <span className="font-semibold text-blue-600 dark:text-blue-400">
+                <span className="font-semibold text-neutral-950">
                   [{activeConfig.allocation[selectedProcess]?.join(', ')}]
                 </span>
               </p>
@@ -320,7 +318,7 @@ export const ResourceRequestPage: React.FC = () => {
             <div className="flex items-center gap-2 pt-1">
               <button
                 type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-glow-blue transition-all"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-neutral-950 hover:bg-[#DC2626] transition-colors"
               >
                 Evaluate Request
                 <ArrowRight className="w-4 h-4" />
@@ -332,7 +330,7 @@ export const ResourceRequestPage: React.FC = () => {
                   setLastResult(null);
                 }}
                 aria-label="Clear request values"
-                className="p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-navy-800"
+                className="p-2.5 border border-neutral-300 bg-white hover:border-neutral-950"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -342,32 +340,32 @@ export const ResourceRequestPage: React.FC = () => {
 
         {/* Evaluation Result & Condition Pipeline */}
         <Card className="lg:col-span-7 space-y-4">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-base font-bold tracking-tight text-neutral-950">
             Resource Request Decision Trace
           </h2>
 
           {!lastResult ? (
-            <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="py-12 text-center text-sm text-neutral-500">
               Select a process, enter a request vector, and click{' '}
-              <strong className="text-slate-700 dark:text-slate-200">Evaluate Request</strong>{' '}
+              <strong className="text-neutral-950">Evaluate Request</strong>{' '}
               to inspect all 4 checks and the safety test.
             </div>
           ) : (
             <div className="space-y-4">
               {/* Final Verdict Banner */}
               <div
-                className={`rounded-xl border p-4 ${outcomeBannerStyle(lastResult.outcome)}`}
+                className={`border p-4 ${outcomeBannerStyle(lastResult.outcome)}`}
               >
                 <div className="flex items-start gap-3">
                   {lastResult.outcome === 'GRANTED' ? (
-                    <ShieldCheck className="w-6 h-6 text-emerald-500 shrink-0 mt-0.5" />
+                    <ShieldCheck className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
                   ) : lastResult.outcome === 'WAITING' ? (
-                    <Clock className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
+                    <Clock className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />
                   ) : (
-                    <ShieldAlert className="w-6 h-6 text-rose-500 shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-6 h-6 text-[#DC2626] shrink-0 mt-0.5" />
                   )}
                   <div>
-                    <h3 className="text-base font-bold">{lastResult.title}</h3>
+                    <h3 className="text-base font-bold tracking-tight">{lastResult.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed">{lastResult.explanation}</p>
                   </div>
                 </div>
@@ -378,18 +376,18 @@ export const ResourceRequestPage: React.FC = () => {
                 {lastResult.conditionChecks.map((chk) => (
                   <div
                     key={chk.id}
-                    className={`rounded-xl border p-3.5 ${
+                    className={`border p-3.5 ${
                       chk.passed
-                        ? 'border-emerald-500/30 bg-emerald-500/5'
-                        : 'border-rose-500/30 bg-rose-500/5'
+                        ? 'border-emerald-300 bg-emerald-50/40'
+                        : 'border-red-300 bg-red-50/40'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                      <span className="text-sm font-bold text-neutral-950 flex items-center gap-2">
                         {chk.passed ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                         ) : (
-                          <XCircle className="w-4 h-4 text-rose-500" />
+                          <XCircle className="w-4 h-4 text-[#DC2626]" />
                         )}
                         {chk.title}
                       </span>
@@ -397,14 +395,14 @@ export const ResourceRequestPage: React.FC = () => {
                         {chk.passed ? 'Passed' : 'Failed'}
                       </Badge>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <p className="mt-1.5 text-xs text-neutral-700">
                       {chk.message}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {chk.details.map((d, idx) => (
                         <span
                           key={idx}
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-slate-800"
+                          className="text-[11px] font-mono px-2 py-0.5 bg-white border border-neutral-300 text-neutral-800"
                         >
                           {d}
                         </span>
@@ -423,10 +421,10 @@ export const ResourceRequestPage: React.FC = () => {
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-base font-bold tracking-tight text-neutral-950">
                 Before Request vs Temporary / Resulting State
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 mt-0.5">
                 {lastResult.outcome === 'GRANTED'
                   ? 'Changes highlighted below have been committed to the active system configuration.'
                   : 'Temporary state was UNSAFE, so all changes shown on the right were rolled back.'}
@@ -438,8 +436,8 @@ export const ResourceRequestPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-3.5 bg-slate-50 dark:bg-navy-950/60 space-y-1.5">
-              <p className="font-semibold text-slate-700 dark:text-slate-200">
+            <div className="border border-neutral-200 p-3.5 bg-[#FAFAF8] space-y-1.5">
+              <p className="font-bold text-neutral-950">
                 Original State (Before Request)
               </p>
               <p>Original Available: [{lastResult.originalAvailable.join(', ')}]</p>
@@ -453,8 +451,8 @@ export const ResourceRequestPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="rounded-xl border border-amber-500/30 p-3.5 bg-amber-500/5 space-y-1.5">
-              <p className="font-semibold text-amber-700 dark:text-amber-300">
+            <div className="border border-amber-300 p-3.5 bg-amber-50/50 space-y-1.5">
+              <p className="font-bold text-amber-900">
                 {lastResult.outcome === 'GRANTED'
                   ? 'Committed State (After Request)'
                   : 'Temporary Test State (Rolled Back)'}
@@ -514,11 +512,11 @@ export const ResourceRequestPage: React.FC = () => {
         </div>
 
         <Card className="lg:col-span-4">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3">
+          <h3 className="text-sm font-bold tracking-tight text-neutral-950 mb-3">
             Session Request Log
           </h3>
           {requestLog.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-neutral-500">
               No requests evaluated in this session yet.
             </p>
           ) : (
@@ -526,10 +524,10 @@ export const ResourceRequestPage: React.FC = () => {
               {requestLog.map((item) => (
                 <div
                   key={item.id}
-                  className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950/60 text-xs"
+                  className="p-2.5 border border-neutral-200 bg-[#FAFAF8] text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono font-semibold">
+                    <span className="font-mono font-semibold text-neutral-950">
                       {item.processName}: [{item.request.join(', ')}]
                     </span>
                     <Badge
@@ -544,7 +542,7 @@ export const ResourceRequestPage: React.FC = () => {
                       {item.outcome}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                  <p className="text-[11px] text-neutral-500 mt-1">
                     {item.timestamp}
                   </p>
                 </div>
@@ -556,4 +554,3 @@ export const ResourceRequestPage: React.FC = () => {
     </div>
   );
 };
-

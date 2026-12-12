@@ -30,38 +30,46 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ config, snapshot
     <Card>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-blue-500" />
+          <h3 className="text-base font-bold tracking-tight text-neutral-950 flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-[#DC2626]" />
             Live Simulation Analytics
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-neutral-500 mt-0.5">
             Synchronized directly with current step snapshot (Work, Allocation, and Completion).
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-950/60 p-3">
-          <span className="text-xs text-slate-500 dark:text-slate-400">Completed</span>
-          <p className="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-0 border border-neutral-200 mb-5 divide-y sm:divide-y-0 sm:divide-x divide-neutral-200">
+        <div className="bg-[#FAFAF8] p-3">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-neutral-500">
+            Completed
+          </span>
+          <p className="text-xl font-bold font-mono text-emerald-700 mt-0.5 tabular-nums">
             {completedCount}
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-950/60 p-3">
-          <span className="text-xs text-slate-500 dark:text-slate-400">Remaining</span>
-          <p className="text-xl font-bold font-mono text-amber-600 dark:text-amber-400">
+        <div className="bg-[#FAFAF8] p-3">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-neutral-500">
+            Remaining
+          </span>
+          <p className="text-xl font-bold font-mono text-amber-700 mt-0.5 tabular-nums">
             {remainingCount}
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-950/60 p-3">
-          <span className="text-xs text-slate-500 dark:text-slate-400">Progress</span>
-          <p className="text-xl font-bold font-mono text-blue-600 dark:text-blue-400">
+        <div className="bg-[#FAFAF8] p-3">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-neutral-500">
+            Progress
+          </span>
+          <p className="text-xl font-bold font-mono text-neutral-950 mt-0.5 tabular-nums">
             {progressPct}%
           </p>
         </div>
-        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-950/60 p-3">
-          <span className="text-xs text-slate-500 dark:text-slate-400">Current Work</span>
-          <p className="text-sm font-bold font-mono text-slate-900 dark:text-white mt-1 truncate">
+        <div className="bg-[#FAFAF8] p-3">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-neutral-500">
+            Current Work
+          </span>
+          <p className="text-sm font-bold font-mono text-neutral-950 mt-1.5 truncate tabular-nums">
             [{snapshot.workAfter.join(', ')}]
           </p>
         </div>
@@ -69,9 +77,9 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ config, snapshot
 
       {/* Progress bar */}
       <div className="mb-5">
-        <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div className="h-2 w-full bg-neutral-200 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 transition-all duration-300"
+            className="h-full bg-neutral-950 transition-all duration-300"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -80,26 +88,25 @@ export const AnalyticsPanel: React.FC<AnalyticsPanelProps> = ({ config, snapshot
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={resourceData} margin={{ top: 10, right: 16, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.25} />
-            <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-            <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+            <CartesianGrid strokeDasharray="2 2" stroke="#E5E5E5" />
+            <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#525252' }} />
+            <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#525252' }} />
             <Tooltip
               contentStyle={{
-                backgroundColor: '#0F172A',
-                borderColor: '#334155',
-                borderRadius: '0.5rem',
-                color: '#F8FAFC',
+                backgroundColor: '#FFFFFF',
+                borderColor: '#0A0A0A',
+                borderRadius: '0px',
+                color: '#0A0A0A',
                 fontSize: '12px',
               }}
             />
             <Legend wrapperStyle={{ fontSize: '12px' }} />
-            <Bar dataKey="initialAvailable" name="Initial Available" fill="#3B82F6" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="currentWork" name="Current Work" fill="#10B981" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="remainingAllocated" name="Still Held" fill="#F59E0B" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="initialAvailable" name="Initial Available" fill="#0A0A0A" radius={[0, 0, 0, 0]} />
+            <Bar dataKey="currentWork" name="Current Work" fill="#059669" radius={[0, 0, 0, 0]} />
+            <Bar dataKey="remainingAllocated" name="Still Held" fill="#D97706" radius={[0, 0, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
     </Card>
   );
 };
-

@@ -26,22 +26,22 @@ export const SafeSequenceBar: React.FC<SafeSequenceBarProps> = ({
     <Card className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+          <h3 className="text-base font-bold tracking-tight text-neutral-950">
             Safe Sequence Progress
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-neutral-500 mt-0.5">
             Processes are appended as they pass Need &lt;= Work and simulate releasing resources.
           </p>
         </div>
-        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-mono font-semibold text-neutral-600">
           {safeSequence.length} / {processNames.length} Completed
         </span>
       </div>
 
       {/* Animated sequence blocks */}
-      <div className="min-h-[64px] rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-950/70 p-4 flex flex-wrap items-center gap-2">
+      <div className="min-h-[64px] border border-neutral-200 bg-[#FAFAF8] p-4 flex flex-wrap items-center gap-2">
         {safeSequence.length === 0 ? (
-          <span className="text-xs text-slate-500 dark:text-slate-400 italic">
+          <span className="text-xs text-neutral-500 italic">
             No process has completed yet. Advance the simulation to build the safe sequence.
           </span>
         ) : (
@@ -51,19 +51,19 @@ export const SafeSequenceBar: React.FC<SafeSequenceBarProps> = ({
               return (
                 <React.Fragment key={`${procIdx}-${orderIdx}`}>
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.85 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg font-mono text-sm font-semibold border transition-all ${
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 font-mono text-sm font-semibold border transition-all ${
                       isLatest
-                        ? 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shadow-glow-emerald'
-                        : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        ? 'border-emerald-700 bg-emerald-600 text-white'
+                        : 'border-emerald-300 bg-emerald-50 text-emerald-800'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>{processNames[procIdx]}</span>
                   </motion.div>
                   {orderIdx < safeSequence.length - 1 && (
-                    <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-neutral-400 shrink-0" />
                   )}
                 </React.Fragment>
               );
@@ -77,20 +77,20 @@ export const SafeSequenceBar: React.FC<SafeSequenceBarProps> = ({
         <motion.div
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className={`rounded-xl border p-4 sm:p-5 ${
+          className={`border-l-4 border p-4 sm:p-5 ${
             isSafe
-              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
-              : 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200'
+              ? 'border-emerald-300 border-l-emerald-600 bg-emerald-50 text-emerald-950'
+              : 'border-red-300 border-l-[#DC2626] bg-red-50 text-red-950'
           }`}
         >
           <div className="flex items-start gap-3">
             {isSafe ? (
-              <ShieldCheck className="w-6 h-6 text-emerald-500 shrink-0 mt-0.5" />
+              <ShieldCheck className="w-6 h-6 text-emerald-700 shrink-0 mt-0.5" />
             ) : (
-              <ShieldAlert className="w-6 h-6 text-rose-500 shrink-0 mt-0.5" />
+              <ShieldAlert className="w-6 h-6 text-[#DC2626] shrink-0 mt-0.5" />
             )}
             <div className="space-y-2">
-              <h4 className="text-base font-bold">
+              <h4 className="text-base font-bold tracking-tight">
                 {isSafe ? 'SAFE STATE' : 'UNSAFE STATE'}
               </h4>
               <p className="text-sm leading-relaxed">

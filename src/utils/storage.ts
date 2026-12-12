@@ -4,10 +4,7 @@ import {
   SystemConfig,
 } from '../algorithms/simulationTypes';
 
-export type ThemeMode = 'dark' | 'light';
-
 const KEYS = {
-  THEME: 'bankers_theme_v1',
   ACTIVE_CONFIG: 'bankers_active_config_v1',
   SAVED_CONFIGS: 'bankers_saved_configs_v1',
   HISTORY: 'bankers_sim_history_v1',
@@ -28,23 +25,6 @@ function safeWriteJson<T>(key: string, value: T): void {
     window.localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Ignore storage quota or private mode errors gracefully
-  }
-}
-
-export function loadTheme(): ThemeMode {
-  try {
-    const val = window.localStorage.getItem(KEYS.THEME);
-    return val === 'light' ? 'light' : 'dark';
-  } catch {
-    return 'dark';
-  }
-}
-
-export function saveTheme(theme: ThemeMode): void {
-  try {
-    window.localStorage.setItem(KEYS.THEME, theme);
-  } catch {
-    // ignore
   }
 }
 

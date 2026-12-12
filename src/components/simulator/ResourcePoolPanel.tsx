@@ -26,7 +26,7 @@ export const ResourcePoolPanel: React.FC<ResourcePoolPanelProps> = ({
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2 font-mono"
+          className="border border-emerald-400 bg-emerald-50 px-3 py-2 text-xs text-emerald-800 flex items-center gap-2 font-mono"
         >
           <ArrowUpRight className="w-4 h-4 shrink-0" />
           <span>
@@ -53,34 +53,34 @@ export const ResourcePoolPanel: React.FC<ResourcePoolPanelProps> = ({
           return (
             <div
               key={resName}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900/90 p-3.5"
+              className="border border-neutral-200 bg-[#FAFAF8] p-3.5"
             >
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center justify-between mb-2.5">
                 <div className="flex items-center gap-2">
-                  <Database className="w-4 h-4 text-blue-500" />
-                  <span className="font-mono text-sm font-bold text-slate-900 dark:text-white">
+                  <Database className="w-4 h-4 text-neutral-900" />
+                  <span className="font-mono text-sm font-bold text-neutral-950">
                     Resource {resName}
                   </span>
                 </div>
-                <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-bold text-emerald-700">
                   Work = {workVal}
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5 text-center text-[11px] font-mono mb-2.5">
-                <div className="rounded bg-slate-100 dark:bg-navy-950/70 py-1 px-1">
-                  <span className="block text-slate-500 dark:text-slate-400">Total</span>
-                  <span className="font-semibold">{total}</span>
+              <div className="grid grid-cols-3 border border-neutral-200 divide-x divide-neutral-200 text-center text-[11px] font-mono mb-3 bg-white">
+                <div className="py-1.5 px-1">
+                  <span className="block text-neutral-500">Total</span>
+                  <span className="font-semibold text-neutral-950">{total}</span>
                 </div>
-                <div className="rounded bg-slate-100 dark:bg-navy-950/70 py-1 px-1">
-                  <span className="block text-slate-500 dark:text-slate-400">Held</span>
-                  <span className="font-semibold text-amber-600 dark:text-amber-400">
+                <div className="py-1.5 px-1">
+                  <span className="block text-neutral-500">Held</span>
+                  <span className="font-semibold text-amber-700">
                     {stillHeld}
                   </span>
                 </div>
-                <div className="rounded bg-slate-100 dark:bg-navy-950/70 py-1 px-1">
-                  <span className="block text-slate-500 dark:text-slate-400">Init Avail</span>
-                  <span className="font-semibold text-blue-600 dark:text-blue-400">
+                <div className="py-1.5 px-1">
+                  <span className="block text-neutral-500">Init Avail</span>
+                  <span className="font-semibold text-neutral-950">
                     {initialAvail}
                   </span>
                 </div>
@@ -94,25 +94,23 @@ export const ResourcePoolPanel: React.FC<ResourcePoolPanelProps> = ({
                     <motion.span
                       key={idx}
                       layout
-                      className={`w-2.5 h-2.5 rounded-sm ${
-                        isWorkUnit
-                          ? 'bg-emerald-500'
-                          : 'bg-slate-300 dark:bg-slate-700'
+                      className={`w-2.5 h-2.5 ${
+                        isWorkUnit ? 'bg-emerald-600' : 'bg-neutral-300'
                       }`}
                     />
                   );
                 })}
                 {total > maxDots && (
-                  <span className="text-[10px] font-mono text-slate-400 ml-1">
+                  <span className="text-[10px] font-mono text-neutral-500 ml-1">
                     +{total - maxDots}
                   </span>
                 )}
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
+              <div className="mt-2.5 flex items-center justify-between text-[10px] font-mono text-neutral-500">
                 <span>Orig Alloc: {totalAllocated[j]}</span>
                 {releasedDelta > 0 && (
-                  <span className="text-emerald-600 dark:text-emerald-400">
+                  <span className="text-emerald-700 font-semibold">
                     +{releasedDelta} simulated release
                   </span>
                 )}
@@ -124,4 +122,3 @@ export const ResourcePoolPanel: React.FC<ResourcePoolPanelProps> = ({
     </div>
   );
 };
-

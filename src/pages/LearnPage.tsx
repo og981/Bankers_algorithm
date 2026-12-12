@@ -124,23 +124,23 @@ export const LearnPage: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-neutral-200">
         <div>
-          <Badge tone="blue" className="mb-2">
+          <Badge tone="blue" className="mb-3">
             Theory &amp; Interactive Formula Explorer
           </Badge>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <BookOpen className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 flex items-center gap-2.5">
+            <BookOpen className="w-7 h-7 text-[#DC2626]" />
             Learn the Banker&apos;s Algorithm
           </h1>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1.5 text-sm text-neutral-600">
             Master every matrix, vector, formula, and safety rule before running custom simulations.
           </p>
         </div>
 
         <Link
           to="/simulator/configure"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-neutral-950 hover:bg-[#DC2626] transition-colors"
         >
           <PlayCircle className="w-4 h-4" />
           Open Custom Simulator
@@ -148,53 +148,53 @@ export const LearnPage: React.FC = () => {
       </div>
 
       {/* Core Formulas */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-neutral-200 border border-neutral-200">
+        <div className="bg-white p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#DC2626]">
             Formula 1 • Remaining Need
           </p>
-          <p className="mt-2 font-mono text-lg font-bold text-slate-900 dark:text-white">
+          <p className="mt-2 font-mono text-lg font-bold text-neutral-950">
             Need = Max - Allocation
           </p>
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
             Example: If Max = [3, 2, 2] and Allocation = [1, 0, 2], then Need = [2, 2, 0].
           </p>
-        </Card>
+        </div>
 
-        <Card>
-          <p className="text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+        <div className="bg-white p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-900">
             Formula 2 • Initialization
           </p>
-          <p className="mt-2 font-mono text-lg font-bold text-slate-900 dark:text-white">
+          <p className="mt-2 font-mono text-lg font-bold text-neutral-950">
             Work = Available
           </p>
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
             Example: If Available = [3, 3, 2], the Safety Algorithm begins with Work = [3, 3, 2].
           </p>
-        </Card>
+        </div>
 
-        <Card>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        <div className="bg-white p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-emerald-700">
             Formula 3 • Simulated Release
           </p>
-          <p className="mt-2 font-mono text-lg font-bold text-slate-900 dark:text-white">
+          <p className="mt-2 font-mono text-lg font-bold text-neutral-950">
             Work = Work + Allocation[i]
           </p>
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
             Example: Work [3, 3, 2] + P1 Allocation [2, 0, 0] yields New Work = [5, 3, 2].
           </p>
-        </Card>
+        </div>
       </div>
 
       {/* Interactive Formula Explorer */}
-      <Card padding="lg" className="border-blue-500/30">
+      <Card padding="lg" className="border-neutral-950">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-              <Calculator className="w-5 h-5 text-blue-500" />
+            <h2 className="text-lg font-bold tracking-tight text-neutral-950 flex items-center gap-2">
+              <Calculator className="w-5 h-5 text-[#DC2626]" />
               Interactive Formula Explorer
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-neutral-500 mt-0.5">
               Edit the sample values for Process Pi below to see Need, Need &lt;= Work, and Work update immediately.
             </p>
           </div>
@@ -207,15 +207,15 @@ export const LearnPage: React.FC = () => {
           </Badge>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-navy-950/60">
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div className="border border-neutral-200 p-4 bg-[#FAFAF8]">
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-3">
               Max[i] (Maximum Demand)
             </p>
             <div className="grid grid-cols-3 gap-2">
               {resourceLabels.map((label, idx) => (
                 <label key={label} className="block">
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-mono text-neutral-500">
                     Res {label}
                   </span>
                   <input
@@ -224,21 +224,21 @@ export const LearnPage: React.FC = () => {
                     max={20}
                     value={sampleMax[idx]}
                     onChange={(e) => updateTuple(setSampleMax, idx, e.target.value)}
-                    className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 font-mono text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full px-2.5 py-1.5 border border-neutral-300 bg-white font-mono text-sm text-center focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
                   />
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-navy-950/60">
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
+          <div className="border border-neutral-200 p-4 bg-[#FAFAF8]">
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-3">
               Allocation[i] (Currently Held)
             </p>
             <div className="grid grid-cols-3 gap-2">
               {resourceLabels.map((label, idx) => (
                 <label key={label} className="block">
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-mono text-neutral-500">
                     Res {label}
                   </span>
                   <input
@@ -247,21 +247,21 @@ export const LearnPage: React.FC = () => {
                     max={20}
                     value={sampleAlloc[idx]}
                     onChange={(e) => updateTuple(setSampleAlloc, idx, e.target.value)}
-                    className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 font-mono text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full px-2.5 py-1.5 border border-neutral-300 bg-white font-mono text-sm text-center focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
                   />
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/70 dark:bg-navy-950/60">
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-3">
+          <div className="border border-neutral-200 p-4 bg-[#FAFAF8]">
+            <p className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-3">
               Current Work Vector
             </p>
             <div className="grid grid-cols-3 gap-2">
               {resourceLabels.map((label, idx) => (
                 <label key={label} className="block">
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-mono text-neutral-500">
                     Res {label}
                   </span>
                   <input
@@ -270,7 +270,7 @@ export const LearnPage: React.FC = () => {
                     max={20}
                     value={sampleWork[idx]}
                     onChange={(e) => updateTuple(setSampleWork, idx, e.target.value)}
-                    className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 font-mono text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="mt-1 w-full px-2.5 py-1.5 border border-neutral-300 bg-white font-mono text-sm text-center focus:outline-none focus:border-neutral-950 focus:ring-1 focus:ring-neutral-950"
                   />
                 </label>
               ))}
@@ -278,13 +278,13 @@ export const LearnPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 p-4 font-mono text-xs sm:text-sm space-y-1.5">
-          <p className="text-blue-300">
+        <div className="mt-5 border border-neutral-950 bg-neutral-950 text-neutral-100 p-4 font-mono text-xs sm:text-sm space-y-1.5">
+          <p className="text-white">
             Need[i] = Max[i] - Allocation[i] = [{sampleMax.join(', ')}] - [{sampleAlloc.join(', ')}] = [{sampleNeed.join(', ')}]
           </p>
           {!isInvalidAlloc && (
             <>
-              <p className="text-slate-300">
+              <p className="text-neutral-300">
                 Check Need &lt;= Work:{' '}
                 {resourceLabels
                   .map(
@@ -311,30 +311,30 @@ export const LearnPage: React.FC = () => {
 
       {/* Safe vs Unsafe vs Deadlock */}
       <section>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-purple-500" />
+        <h2 className="text-sm font-bold uppercase tracking-[0.1em] text-neutral-950 mb-4 pb-2 border-b border-neutral-200 flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-[#DC2626]" />
           Safe State vs Unsafe State vs Deadlock
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card className="border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15">
-            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold">
+          <Card className="border-l-4 border-l-emerald-600 bg-emerald-50/40">
+            <div className="flex items-center gap-2 text-emerald-800 font-bold">
               <CheckCircle2 className="w-5 h-5" />
               <h3>SAFE STATE</h3>
             </div>
-            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="mt-2 text-sm text-neutral-700 leading-relaxed">
               A safe completion sequence exists. Even if every process demands its maximum
               remaining resources, the OS can schedule them one by one to completion.
             </p>
           </Card>
 
-          <Card className="border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15">
-            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-semibold">
+          <Card className="border-l-4 border-l-amber-500 bg-amber-50/40">
+            <div className="flex items-center gap-2 text-amber-800 font-bold">
               <AlertTriangle className="w-5 h-5" />
               <h3>UNSAFE STATE</h3>
             </div>
-            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="mt-2 text-sm text-neutral-700 leading-relaxed">
               A safe completion sequence cannot be guaranteed.{' '}
-              <strong className="font-semibold">
+              <strong className="font-semibold text-neutral-950">
                 Unsafe does NOT automatically mean deadlock has already occurred
               </strong>{' '}
               — processes might still release resources early, or they might block if they all
@@ -342,12 +342,12 @@ export const LearnPage: React.FC = () => {
             </p>
           </Card>
 
-          <Card className="border-rose-500/30 bg-rose-50/40 dark:bg-rose-950/15">
-            <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold">
+          <Card className="border-l-4 border-l-[#DC2626] bg-red-50/40">
+            <div className="flex items-center gap-2 text-[#DC2626] font-bold">
               <OctagonAlert className="w-5 h-5" />
               <h3>DEADLOCK</h3>
             </div>
-            <p className="mt-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="mt-2 text-sm text-neutral-700 leading-relaxed">
               Processes are actually blocked indefinitely due to circular resource dependencies.
               All deadlocked states are unsafe, but not all unsafe states are deadlocked.
             </p>
@@ -357,30 +357,29 @@ export const LearnPage: React.FC = () => {
 
       {/* 16 Core Concepts Grid */}
       <section>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">
+        <h2 className="text-sm font-bold uppercase tracking-[0.1em] text-neutral-950 mb-4 pb-2 border-b border-neutral-200">
           Complete Concept Reference (16 Essential Topics)
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-neutral-200 border border-neutral-200">
           {CONCEPTS.map((c) => (
-            <Card key={c.number} className="hover:border-blue-500/40 transition-colors">
-              <div className="flex items-start gap-3">
-                <span className="font-mono text-xs font-bold px-2 py-1 rounded bg-slate-100 dark:bg-navy-800 text-blue-600 dark:text-blue-400">
+            <div key={c.number} className="bg-white p-5 hover:bg-[#FAFAF8] transition-colors">
+              <div className="flex items-start gap-3.5">
+                <span className="font-mono text-xs font-bold px-2 py-1 bg-neutral-950 text-white shrink-0">
                   {c.number}
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold tracking-tight text-neutral-950">
                     {c.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-sm text-neutral-600 leading-relaxed">
                     {c.body}
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       </section>
     </div>
   );
 };
-
